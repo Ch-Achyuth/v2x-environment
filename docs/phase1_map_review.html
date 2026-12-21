@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>V2X Phase 1 map review</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #20242a; color: #17202a; }
+    .top { padding: 14px 18px; color: #fff; background: #15191e; }
+    .top h1 { margin: 0 0 4px; font-size: 20px; }
+    .top p { margin: 0; color: #c9d2dc; font-size: 13px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; min-height: calc(100vh - 76px); }
+    .map-wrap { overflow: auto; padding: 18px; background: #30353b; }
+    .map { position: relative; width: min(1035px, 100%); margin: auto; }
+    .map img { display: block; width: 100%; height: auto; }
+    .map-unavailable { color: #fff; }
+    .map-unavailable a { color: #ffd166; }
+    .marker { position: absolute; width: 29px; height: 29px; transform: translate(-50%, -50%); border: 2px solid #fff; border-radius: 50%; background: #e14d2a; color: #fff; font-weight: 800; cursor: pointer; box-shadow: 0 2px 8px #000b; font-size: 15px; line-height: 25px; text-align: center; }
+    .marker:hover, .marker:focus, .marker.active { background: #ffd166; color: #17202a; outline: 3px solid #fff; }
+    aside { padding: 18px; background: #f6f7f9; border-left: 1px solid #cbd2da; overflow: auto; }
+    aside h2 { margin: 0 0 6px; font-size: 17px; }
+    #hint { color: #5e6975; font-size: 13px; margin: 0 0 15px; }
+    .issue { display: none; }
+    .issue.open { display: block; }
+    .issue h3 { margin: 0 0 7px; font-size: 18px; }
+    .issue p { margin: 0 0 11px; line-height: 1.45; font-size: 14px; }
+    .tag { display: inline-block; margin: 0 5px 8px 0; padding: 3px 7px; border-radius: 10px; background: #e6ebf0; font-size: 11px; font-weight: 700; }
+    .legend { margin-top: 20px; padding-top: 14px; border-top: 1px solid #cbd2da; font-size: 12px; line-height: 1.45; color: #5e6975; }
+    @media (max-width: 850px) { .layout { display: block; } aside { min-height: 190px; border-left: 0; border-top: 1px solid #cbd2da; } }
+  </style>
+</head>
+<body>
+  <header class="top"><h1>V2X campus testbed · Phase 1 map review</h1><p>Click any numbered marker on the satellite image to open the corresponding discrepancy or review flag.</p></header>
+  <main class="layout">
+    <section class="map-wrap" aria-label="Clickable satellite map">
+      <p class="map-unavailable" id="map-unavailable" hidden>The satellite image is a local reference file. See the <a href="phase1_map_diff.md">written map review</a> or place the original image at refs/gmaps_satellite.png.</p>
+      <div class="map" id="map"><img src="../refs/gmaps_satellite.png" alt="Google Maps satellite view with selected campus boundary">
+        <button class="marker" style="left:24.6%;top:42.0%" data-issue="1" aria-label="Issue 1">1</button>
+        <button class="marker" style="left:11.6%;top:21.5%" data-issue="2" aria-label="Issue 2">2</button>
+        <button class="marker" style="left:61.2%;top:3.0%" data-issue="3" aria-label="Issue 3">3</button>
+        <button class="marker" style="left:26.0%;top:65.8%" data-issue="4" aria-label="Issue 4">4</button>
+        <button class="marker" style="left:56.0%;top:31.0%" data-issue="5" aria-label="Issue 5">5</button>
+        <button class="marker" style="left:70.0%;top:43.0%" data-issue="6" aria-label="Issue 6">6</button>
+        <button class="marker" style="left:55.0%;top:69.0%" data-issue="7" aria-label="Issue 7">7</button>
+        <button class="marker" style="left:41.0%;top:57.0%" data-issue="8" aria-label="Issue 8">8</button>
+        <button class="marker" style="left:41.0%;top:80.0%" data-issue="9" aria-label="Issue 9">9</button>
+        <button class="marker" style="left:43.5%;top:94.0%" data-issue="10" aria-label="Issue 10">10</button>
+        <button class="marker" style="left:78.5%;top:69.0%" data-issue="11" aria-label="Issue 11">11</button>
+        <button class="marker" style="left:19.5%;top:96.0%" data-issue="12" aria-label="Issue 12">12</button>
+      </div>
+    </section>
+    <aside aria-live="polite"><h2 id="selected">Select a marker</h2><p id="hint">The satellite image is the selected testbed. Red pins mark the places that need review.</p>
+      <article class="issue" data-issue="1"><h3>1 · Scale and registration drift</h3><span class="tag">map alignment</span><p>Plan and satellite views align after about a 45° rotation, but the scale changes by roughly 10% across the testbed. The metric scale is provisional at 0.50 m/pixel. A measured landmark span is still needed.</p></article>
+      <article class="issue" data-issue="2"><h3>2 · B11 / convention centre</h3><span class="tag">building mismatch</span><p>The plan shows a rectangular block. The satellite view shows a circular roof and fan-shaped forecourt. The rear, side, front and garden roads are traced, while the north access continues outside the image.</p></article>
+      <article class="issue" data-issue="3"><h3>3 · North boundary cutoff</h3><span class="tag">dead-end / turnaround</span><p>The selected area ends at the top approach. The network includes a simulated return at N_cut so a vehicle is not trapped. Physical turning room and access permission are unverified.</p></article>
+      <article class="issue" data-issue="4"><h3>4 · B02 median approach</h3><span class="tag">boundary cutoff</span><p>The plan continues a loop around the curved B02 block, but the selected satellite area ends across its median approach. Only B2_approach is included. The wider loop remains outside the testbed.</p></article>
+      <article class="issue" data-issue="5"><h3>5 · B03 / B04 spine</h3><span class="tag">geometry drift</span><p>Paired bars in the plan appear as denser roofs in the satellite view. The north spine is split at N34 and N45. The narrow gap_34 and offset gap_45 may be planted or pedestrian passages.</p></article>
+      <article class="issue" data-issue="6"><h3>6 · B05 / Srishti edge</h3><span class="tag">uncertain access</span><p>The plan shows connected angular wings and a clear road. Roofs nearly touch the selected edge in the satellite view. outer_5, outer_5s and B5_cross are included as inferred vehicle links, but clearance is unknown.</p></article>
+      <article class="issue" data-issue="7"><h3>7 · B06 / B07 narrow gaps</h3><span class="tag">uncertain access</span><p>The plan suggests passages between the blocks. Satellite shadows and roofs make gap_56a, gap_56b and gap_67 difficult to classify. They remain flagged for field or higher-resolution verification.</p></article>
+      <article class="issue" data-issue="8"><h3>8 · Amphitheatre court</h3><span class="tag">curved geometry</span><p>The stepped seating and triangular court differ from the schematic plan. Both long sides and the rounded tip are traced as a circuit. Internal garden walks and roof recesses are not treated as roads.</p></article>
+      <article class="issue" data-issue="9"><h3>9 · B01 round block</h3><span class="tag">building mismatch</span><p>The printed building number is indistinct. The satellite view shows a round roof and a green triangular area. B1_front, B1_link and gap_17 are included, with B1_front and gap_17 flagged as unverified.</p></article>
+      <article class="issue" data-issue="10"><h3>10 · Southern circle</h3><span class="tag">curved geometry</span><p>The large circular island and its approaches are visible, but the selection clips the circle. The traced rim ends at arc_W_cut and arc_E_cut. The route toward plan gate 22 is outside the testbed.</p></article>
+      <article class="issue" data-issue="11"><h3>11 · East access cutoff</h3><span class="tag">dead-end / turnaround</span><p>The selected edge follows a narrow leg to a rounded elbow and then widens. The plan shows parking and a road beyond the testbed. A simulated return is included at E_cut. Individual parking aisles are not mapped.</p></article>
+      <article class="issue" data-issue="12"><h3>12 · Direction and gate ambiguity</h3><span class="tag">rule review</span><p>Both circles, the B02 median and possible boom gates could impose one-way or controlled movement. The Phase 1 network keeps every road as two opposite one-lane edges and flags these places for review.</p></article>
+      <div class="legend">The network deliberately leaves kiosks, bays, depot and crowd hotspots empty. Click another pin to compare issues. Open this file from the v2x folder in a browser.</div>
+    </aside>
+  </main>
+  <script>
+    const markers = [...document.querySelectorAll('.marker')];
+    const issues = [...document.querySelectorAll('.issue')];
+    const selected = document.querySelector('#selected');
+    const hint = document.querySelector('#hint');
+    const map = document.querySelector('#map');
+    const satellite = map.querySelector('img');
+    function showMissingMap() {
+      map.hidden = true;
+      document.querySelector('#map-unavailable').hidden = false;
+      selected.textContent = 'Satellite image unavailable';
+      hint.textContent = 'The written review is included in the repository.';
+    }
+    satellite.addEventListener('error', showMissingMap);
+    if (satellite.complete && satellite.naturalWidth === 0) showMissingMap();
+    function openIssue(id) {
+      markers.forEach(m => m.classList.toggle('active', m.dataset.issue === id));
+      issues.forEach(i => i.classList.toggle('open', i.dataset.issue === id));
+      const issue = document.querySelector(`.issue[data-issue="${id}"]`);
+      selected.textContent = issue ? issue.querySelector('h3').textContent : 'Select a marker';
+      hint.style.display = issue ? 'none' : 'block';
+    }
+    markers.forEach(marker => marker.addEventListener('click', () => openIssue(marker.dataset.issue)));
+  </script>
+</body>
+</html>

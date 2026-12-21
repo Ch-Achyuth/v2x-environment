@@ -1,0 +1,3 @@
+- Default all campus roads to two-lane bidirectional: TWO opposite unidirectional edges (`numLanes="1"` each), `--lefthand`, no opposite-lane overtaking. Flag (do not guess) any divided gate chutes or one-way roundabout arcs.
+- Do NOT invent kiosks, depot locations, vehicle specs, or crowd flows. Leave `candidate_kiosks`, `bays`, `depot`, and `crowd_hotspots` empty until the user supplies them in Phases 2–3.
+- Stop for user review after Phase 1 (visual check in `sumo-gui`/`netedit`), Phase 2 (kiosk/depot placement), and Phase 3 (vehicle/crowd verification).

@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<types>
+  <type id="campus" numLanes="1" width="3.25" spreadType="right" />
+</types>

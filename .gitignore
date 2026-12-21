@@ -1,0 +1,13 @@
+/refs/
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.DS_Store
+*.swp
+results/logs/
+*.log
+*.tmp
+isaac_sim/.stage1-*/
+isaac_sim/campus_master.usd
+isaac_sim/layers/*.usd

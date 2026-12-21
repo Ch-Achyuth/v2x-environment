@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<additional>
+  <poly id="EXT_B01" type="building_placeholder" color="102,145,177" fill="true" layer="-1" shape="-288.445,183.255 -251.183,222.5 -225.051,197.662 -262.101,156.917 -288.445,183.255" />
+  <poly id="EXT_B02" type="building_placeholder" color="102,145,177" fill="true" layer="-1" shape="-255.033,149.85 -216.911,189.954 -189.918,165.545 -228.904,123.726 -255.033,149.85" />
+  <poly id="EXT_B03" type="building_placeholder" color="102,145,177" fill="true" layer="-1" shape="-221.836,116.66 -182.637,157.836 -154.572,132.785 -194.422,89.251 -221.836,116.66" />
+  <poly id="EXT_B04" type="building_placeholder" color="102,145,177" fill="true" layer="-1" shape="-186.926,81.757 -135.674,132.371 -109.107,109.247 -117.727,98.526 -129.363,84.373 -159.511,54.348 -186.926,81.757" />
+  <poly id="EXT_B05" type="building_placeholder" color="102,145,177" fill="true" layer="-1" shape="-153.086,47.924 -101.186,100.039 -75.689,78.415 -76.15,66.842 -121.815,17.09 -153.086,47.924" />
+</additional>
