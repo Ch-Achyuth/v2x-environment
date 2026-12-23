@@ -1,4 +1,6 @@
 /refs/
+*.md
+!README.md
 __pycache__/
 *.py[cod]
 .venv/

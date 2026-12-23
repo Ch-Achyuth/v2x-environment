@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the generated static campus USD layers with Isaac Sim on ceam."""
+"""Build the generated static campus USD layers with Isaac Sim."""
 
 import argparse
 import hashlib

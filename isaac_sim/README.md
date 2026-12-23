@@ -2,7 +2,7 @@
 
 Stage 1 contains the ground, asphalt, lane markings and estimated building blockouts. Treat every image-derived footprint, its dimensions and its position as estimates. The initial heights all use an assumed 12 m. The apparent map scale inherits the provisional scale of the SUMO network.
 
-## Export on the laptop
+## Export scene inputs
 
 From the project root, run:
 
@@ -11,7 +11,7 @@ python3 scripts/net_to_scene_spec.py
 python3 isaac_sim/build_stage1_usd.py --dry-run
 ```
 
-The exporter uses the installed SUMO tools (`sumolib` via the Python import path or `$SUMO_HOME/tools`) and system GEOS 3.10 or newer. On the configured Ubuntu laptop, SUMO tools are in `/usr/share/sumo/tools`. The USD builder's dry run uses the Python standard library.
+The exporter uses the installed SUMO tools (`sumolib` via the Python import path or `$SUMO_HOME/tools`) and system GEOS 3.10 or newer. The USD builder's dry run uses the Python standard library.
 
 The exporter reads the most recent saved `network/campus.net.xml` directly. It subtracts the declared SUMO offset to recover local ENU and records that offset in `network/campus_scene_spec.json`. It writes the road surface in `isaac_sim/roads_base.obj` at Z = 0.02 m. The dry run verifies that these two artifacts match and checks the bounds, lane and junction geometry, building footprints and road faces.
 
@@ -19,13 +19,12 @@ The default estimated building footprints come from `network/campus_trace_spec.j
 
 The traced SUMO sources and current NetEdit save have separate roles. Exporting Stage 1 reads the NetEdit save as-is. Rebuilding from the traced SUMO inputs can replace that save with the traced topology.
 
-## Build and inspect on ceam
+## Build and inspect in Isaac Sim
 
-The tracked scene JSON and OBJ supply all geometry for this build. From a shell on `ceam`, run:
+The tracked scene JSON and OBJ supply all geometry for this build. Run the command from the project root and substitute the path to your Isaac Sim installation.
 
 ```bash
-cd /home/ceam/v2x &&
-  /home/ceam/isaacsim/python.sh isaac_sim/build_stage1_usd.py --headless &&
+/path/to/isaac-sim/python.sh isaac_sim/build_stage1_usd.py --headless &&
   test -s isaac_sim/campus_master.usd &&
   test -s isaac_sim/layers/roads_base.usd &&
   test -s isaac_sim/layers/buildings.usd
@@ -33,7 +32,7 @@ cd /home/ceam/v2x &&
 
 The headless command uses the bundled OpenUSD bindings directly when available. If Kit is needed to load them, it starts headless with `multi_gpu=False` and `active_cuda_gpus=[0]` and closes after the build. The master references both asset layers by relative path. All three USD files are read-only and ignored by Git. A rerun with identical inputs verifies the existing baseline. Use `--rebuild` for an intentional Stage 1 update.
 
-In the existing WebRTC livestream, choose **File → Open** and enter `/home/ceam/v2x/isaac_sim/campus_master.usd`. Select the **Overview** camera in the viewport if needed. The builder's `--open` option is for machines with a local display.
+In Isaac Sim, choose **File → Open** and open `isaac_sim/campus_master.usd` using its path on the machine running Isaac Sim. Select the **Overview** camera in the viewport if needed. The builder's `--open` option is for machines with a local display.
 
 ## Compose later stages
 
